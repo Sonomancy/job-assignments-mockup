@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Assignments - Mockup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 10px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            border-radius: 4px;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .sidebar-item:hover {
+            background-color: #e0e0e0;
+        }
+
+        .sidebar-item.active {
+            background-color: #e8e8e8;
+            font-weight: 500;
+        }
+
+        .sidebar-item svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            opacity: 0.6;
+        }
+
+        .sidebar-submenu {
+            margin-left: 32px;
+        }
+
+        .sidebar-submenu .sidebar-item {
+            font-size: 14px;
+            padding: 10px 10px;
+        }
+
+        .sidebar-submenu .sidebar-item::before {
+            content: '○';
+            margin-right: 10px;
+            opacity: 0.4;
+        }
+
+        .sidebar-submenu .sidebar-item.active::before {
+            content: '●';
+            opacity: 1;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 30px 40px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .header-badge {
+            background-color: #5b6fd8;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 12px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-bar {
+            max-width: 300px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .filter-group select {
+            padding: 10px 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: white;
+            cursor: pointer;
+            min-width: 180px;
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #fafafa;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px 20px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #fafafa;
+        }
+
+        .customer-cell {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .address-cell {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .time-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #666;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-green {
+            background-color: #6b9b7c;
+            color: white;
+            margin-right: 8px;
+        }
+
+        .btn-green:hover {
+            background-color: #5a8569;
+        }
+
+        .btn-primary {
+            background-color: #5b6fd8;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #4a5ec7;
+        }
+
+        .btn-outline {
+            background-color: white;
+            border: 1px solid #ddd;
+            color: #666;
+        }
+
+        .btn-outline:hover {
+            border-color: #999;
+            color: #333;
+        }
+
+        /* Staff Assignment Column */
+        .staff-list {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .staff-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 12px;
+            background-color: #e8f4f8;
+            color: #2c5f78;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .staff-badge.empty {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .assign-link {
+            color: #5b6fd8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .assign-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            padding: 0;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 24px 28px;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 28px;
+            overflow-y: auto;
+        }
+
+        .job-details {
+            background-color: #f8f9fa;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .job-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .job-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 14px;
+        }
+
+        .job-detail-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .job-detail-value {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .selected-staff {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .selected-staff-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background-color: #e8f4f8;
+            color: #2c5f78;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .remove-staff {
+            background: none;
+            border: none;
+            color: #2c5f78;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-staff:hover {
+            color: #1a3d4d;
+        }
+
+        .help-text {
+            font-size: 13px;
+            color: #666;
+            margin-top: 6px;
+        }
+
+        .modal-footer {
+            padding: 20px 28px;
+            border-top: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* Info banner */
+        .info-banner {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 16px;
+            margin-bottom: 24px;
+            border-radius: 4px;
+        }
+
+        .info-banner p {
+            color: #1565c0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-item">
+            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/></svg>
+            Dashboard
+        </div>
+        
+        <div class="sidebar-item">
+            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+            Orders
+        </div>
+        
+        <div class="sidebar-submenu">
+            <div class="sidebar-item">Add Order</div>
+            <div class="sidebar-item">Orders List</div>
+            <div class="sidebar-item active">Job Assignments</div>
+            <div class="sidebar-item">Calendar</div>
+        </div>
+
+        <div class="sidebar-item">
+            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+            Invoices
+        </div>
+
+        <div class="sidebar-item">
+            <svg fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg>
+            Products
+        </div>
+
+        <div class="sidebar-item">
+            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/></svg>
+            Users
+        </div>
+
+        <div class="sidebar-item">
+            <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+            Settings
+        </div>
+
+        <div class="sidebar-item">
+            <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+            Help & Support
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div style="display: flex; align-items: center;">
+                <h1>Job Assignments</h1>
+                <span class="header-badge">Ross Installation Company</span>
+            </div>
+            <div class="header-controls">
+                <div class="filter-group">
+                    <label for="staffFilter">Show:</label>
+                    <select id="staffFilter" onchange="filterJobs()">
+                        <option value="all">All Jobs</option>
+                        <option value="unassigned">Unassigned Only</option>
+                        <option value="assigned">Assigned Only</option>
+                    </select>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search jobs..." id="searchInput" onkeyup="searchJobs()">
+                </div>
+            </div>
+        </div>
+
+        <div class="info-banner">
+            <p><strong>Company Admin View:</strong> Assign specific employees to installation jobs. Only assigned employees will see these jobs in their app.</p>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Address</th>
+                        <th>Appointment</th>
+                        <th>Assigned Staff</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-assigned="true">
+                        <td><strong>3390</strong></td>
+                        <td class="customer-cell">Katherine Stewart</td>
+                        <td class="address-cell">IV30 1XH</td>
+                        <td>
+                            <div>30 October 2025</div>
+                            <span class="time-badge">AM</span>
+                        </td>
+                        <td>
+                            <div class="staff-list">
+                                <span class="staff-badge">John Smith</span>
+                                <span class="staff-badge">David Brown</span>
+                                <a href="#" class="assign-link" onclick="openModal(3390, 'Katherine Stewart', 'IV30 1XH', '30 October 2025', 'AM', ['John Smith', 'David Brown']); return false;">Edit</a>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="btn btn-green">Install</button>
+                        </td>
+                    </tr>
+
+                    <tr data-assigned="false">
+                        <td><strong>3389</strong></td>
+                        <td class="customer-cell">Julie Allam</td>
+                        <td class="address-cell">G63 9AX</td>
+                        <td>
+                            <div>30 October 2025</div>
+                            <span class="time-badge">PM</span>
+                        </td>
+                        <td>
+                            <div class="staff-list">
+                                <span class="staff-badge empty">No staff assigned</span>
+                                <a href="#" class="assign-link" onclick="openModal(3389, 'Julie Allam', 'G63 9AX', '30 October 2025', 'PM', []); return false;">Assign Staff</a>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="btn btn-green">Install</button>
+                        </td>
+                    </tr>
+
+                    <tr data-assigned="true">
+                        <td><strong>3388</strong></td>
+                        <td class="customer-cell">Stephanie McInally</td>
+                        <td class="address-cell">ML1 4HL</td>
+                        <td>
+                            <div>30 October 2025</div>
+                            <span class="time-badge">AM</span>
+                        </td>
+                        <td>
+                            <div class="staff-list">
+                                <span class="staff-badge">Michael Wilson</span>
+                                <a href="#" class="assign-link" onclick="openModal(3388, 'Stephanie McInally', 'ML1 4HL', '30 October 2025', 'AM', ['Michael Wilson']); return false;">Edit</a>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="btn btn-green">Install</button>
+                        </td>
+                    </tr>
+
+                    <tr data-assigned="true">
+                        <td><strong>3387</strong></td>
+                        <td class="customer-cell">Christopher Gibson</td>
+                        <td class="address-cell">PA6 7DJ</td>
+                        <td>
+                            <div>30 October 2025</div>
+                            <span class="time-badge">PM</span>
+                        </td>
+                        <td>
+                            <div class="staff-list">
+                                <span class="staff-badge">John Smith</span>
+                                <span class="staff-badge">Sarah Jones</span>
+                                <span class="staff-badge">Michael Wilson</span>
+                                <a href="#" class="assign-link" onclick="openModal(3387, 'Christopher Gibson', 'PA6 7DJ', '30 October 2025', 'PM', ['John Smith', 'Sarah Jones', 'Michael Wilson']); return false;">Edit</a>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="btn btn-green">Install</button>
+                        </td>
+                    </tr>
+
+                    <tr data-assigned="false">
+                        <td><strong>3386</strong></td>
+                        <td class="customer-cell">Robert Waiter</td>
+                        <td class="address-cell">AB51 3QP</td>
+                        <td>
+                            <div>30 October 2025</div>
+                            <span class="time-badge">AM</span>
+                        </td>
+                        <td>
+                            <div class="staff-list">
+                                <span class="staff-badge empty">No staff assigned</span>
+                                <a href="#" class="assign-link" onclick="openModal(3386, 'Robert Waiter', 'AB51 3QP', '30 October 2025', 'AM', []); return false;">Assign Staff</a>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="btn btn-green">Install</button>
+                        </td>
+                    </tr>
+
+                    <tr data-assigned="true">
+                        <td><strong>3385</strong></td>
+                        <td class="customer-cell">William Torrance</td>
+                        <td class="address-cell">EH31 2DX</td>
+                        <td>
+                            <div>29 October 2025</div>
+                            <span class="time-badge">PM</span>
+                        </td>
+                        <td>
+                            <div class="staff-list">
+                                <span class="staff-badge">David Brown</span>
+                                <a href="#" class="assign-link" onclick="openModal(3385, 'William Torrance', 'EH31 2DX', '29 October 2025', 'PM', ['David Brown']); return false;">Edit</a>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="btn btn-green">Install</button>
+                        </td>
+                    </tr>
+
+                    <tr data-assigned="true">
+                        <td><strong>3384</strong></td>
+                        <td class="customer-cell">Chris Harding</td>
+                        <td class="address-cell">PH1 1PE</td>
+                        <td>
+                            <div>29 October 2025</div>
+                            <span class="time-badge">AM</span>
+                        </td>
+                        <td>
+                            <div class="staff-list">
+                                <span class="staff-badge">Sarah Jones</span>
+                                <span class="staff-badge">Michael Wilson</span>
+                                <a href="#" class="assign-link" onclick="openModal(3384, 'Chris Harding', 'PH1 1PE', '29 October 2025', 'AM', ['Sarah Jones', 'Michael Wilson']); return false;">Edit</a>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="btn btn-green">Install</button>
+                        </td>
+                    </tr>
+
+                    <tr data-assigned="false">
+                        <td><strong>3383</strong></td>
+                        <td class="customer-cell">Allan Booth</td>
+                        <td class="address-cell">DD5 4HH</td>
+                        <td>
+                            <div>29 October 2025</div>
+                            <span class="time-badge">PM</span>
+                        </td>
+                        <td>
+                            <div class="staff-list">
+                                <span class="staff-badge empty">No staff assigned</span>
+                                <a href="#" class="assign-link" onclick="openModal(3383, 'Allan Booth', 'DD5 4HH', '29 October 2025', 'PM', []); return false;">Assign Staff</a>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="btn btn-green">Install</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>Assign Staff to Job</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="job-details">
+                    <h3>Job Details</h3>
+                    <div class="job-detail-row">
+                        <span class="job-detail-label">Order ID:</span>
+                        <span class="job-detail-value" id="modalOrderId">3390</span>
+                    </div>
+                    <div class="job-detail-row">
+                        <span class="job-detail-label">Customer:</span>
+                        <span class="job-detail-value" id="modalCustomer">Katherine Stewart</span>
+                    </div>
+                    <div class="job-detail-row">
+                        <span class="job-detail-label">Address:</span>
+                        <span class="job-detail-value" id="modalAddress">IV30 1XH</span>
+                    </div>
+                    <div class="job-detail-row">
+                        <span class="job-detail-label">Appointment:</span>
+                        <span class="job-detail-value"><span id="modalDate">30 October 2025</span> - <span id="modalTime">AM</span></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="staffSelect">Select Employee to Assign</label>
+                    <select id="staffSelect" onchange="addStaff()">
+                        <option value="">Choose an employee...</option>
+                        <option value="John Smith">John Smith</option>
+                        <option value="Sarah Jones">Sarah Jones</option>
+                        <option value="David Brown">David Brown</option>
+                        <option value="Michael Wilson">Michael Wilson</option>
+                        <option value="Emma Thompson">Emma Thompson</option>
+                        <option value="James Anderson">James Anderson</option>
+                    </select>
+                    <div class="help-text">Only assigned employees will see this job in their mobile app</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Currently Assigned</label>
+                    <div class="selected-staff" id="selectedStaff">
+                        <!-- Staff badges will be added here dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveAssignments()">Save Assignments</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentAssignedStaff = [];
+
+        function openModal(orderId, customer, address, date, time, assignedStaff) {
+            document.getElementById('modalOrderId').textContent = orderId;
+            document.getElementById('modalCustomer').textContent = customer;
+            document.getElementById('modalAddress').textContent = address;
+            document.getElementById('modalDate').textContent = date;
+            document.getElementById('modalTime').textContent = time;
+            
+            currentAssignedStaff = [...assignedStaff];
+            updateSelectedStaff();
+            
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.getElementById('staffSelect').value = '';
+        }
+
+        function closeModalOnOverlay(event) {
+            if (event.target === event.currentTarget) {
+                closeModal();
+            }
+        }
+
+        function addStaff() {
+            const select = document.getElementById('staffSelect');
+            const staffName = select.value;
+            
+            if (staffName && !currentAssignedStaff.includes(staffName)) {
+                currentAssignedStaff.push(staffName);
+                updateSelectedStaff();
+            }
+            
+            select.value = '';
+        }
+
+        function removeStaff(staffName) {
+            currentAssignedStaff = currentAssignedStaff.filter(name => name !== staffName);
+            updateSelectedStaff();
+        }
+
+        function updateSelectedStaff() {
+            const container = document.getElementById('selectedStaff');
+            
+            if (currentAssignedStaff.length === 0) {
+                container.innerHTML = '<div class="help-text">No employees assigned yet</div>';
+            } else {
+                container.innerHTML = currentAssignedStaff.map(name => `
+                    <span class="selected-staff-badge">
+                        ${name}
+                        <button class="remove-staff" onclick="removeStaff('${name}')" title="Remove">×</button>
+                    </span>
+                `).join('');
+            }
+        }
+
+        function saveAssignments() {
+            // This would normally send the data to your backend
+            console.log('Saving assignments:', {
+                orderId: document.getElementById('modalOrderId').textContent,
+                assignedStaff: currentAssignedStaff
+            });
+            
+            alert('Staff assignments saved successfully!');
+            closeModal();
+            
+            // In a real app, you would refresh the table data here
+        }
+
+        function filterJobs() {
+            const filterValue = document.getElementById('staffFilter').value;
+            const rows = document.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const isAssigned = row.getAttribute('data-assigned') === 'true';
+                
+                if (filterValue === 'all') {
+                    row.style.display = '';
+                } else if (filterValue === 'unassigned' && !isAssigned) {
+                    row.style.display = '';
+                } else if (filterValue === 'assigned' && isAssigned) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        function searchJobs() {
+            const searchValue = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchValue)) {
+                    // Only show if it also passes the filter
+                    const filterValue = document.getElementById('staffFilter').value;
+                    const isAssigned = row.getAttribute('data-assigned') === 'true';
+                    
+                    if (filterValue === 'all' || 
+                        (filterValue === 'unassigned' && !isAssigned) ||
+                        (filterValue === 'assigned' && isAssigned)) {
+                        row.style.display = '';
+                    }
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize empty state
+        updateSelectedStaff();
+    </script>
+</body>
+</html>
